@@ -12,6 +12,7 @@ jax_experimental.jax2tf = lambda *args, **kwargs: None
 sys.modules['jax.experimental'] = jax_experimental
 
 import tensorflow as tf
+# pyrefly: ignore [missing-import]
 import tensorflowjs as tfjs
 
 print("Loading Keras model 'model_prediksi_ikan.h5'...")

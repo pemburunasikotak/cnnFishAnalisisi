@@ -1,9 +1,13 @@
 import tensorflow as tf
 from tensorflow.keras.models import Sequential, Model
 from tensorflow.keras.layers import Conv2D, MaxPooling2D, Flatten, Dense, Dropout, Input, GlobalAveragePooling2D
+# pyrefly: ignore [missing-import]
 from tensorflow.keras.preprocessing.image import ImageDataGenerator
+# pyrefly: ignore [missing-import]
 from tensorflow.keras.applications import MobileNetV2
+# pyrefly: ignore [missing-import]
 from tensorflow.keras.applications.mobilenet_v2 import preprocess_input as mobilenet_preprocess
+# pyrefly: ignore [missing-import]
 import matplotlib.pyplot as plt
 import os
 import time

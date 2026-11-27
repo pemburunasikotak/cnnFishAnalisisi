@@ -1,4 +1,6 @@
+# pyrefly: ignore [missing-import]
 import matplotlib.pyplot as plt
+# pyrefly: ignore [missing-import]
 import matplotlib.patches as patches
 
 # Daftar teks untuk setiap kotak

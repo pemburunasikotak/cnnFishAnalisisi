@@ -1,5 +1,7 @@
 import os
+# pyrefly: ignore [missing-import]
 import matplotlib.pyplot as plt
+# pyrefly: ignore [missing-import]
 import matplotlib.image as mpimg
 
 # List gambar beserta judulnya

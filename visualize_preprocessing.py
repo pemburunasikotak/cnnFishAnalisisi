@@ -1,7 +1,11 @@
 import os
+# pyrefly: ignore [missing-import]
 import matplotlib.pyplot as plt
+# pyrefly: ignore [missing-import]
 import matplotlib.image as mpimg
+# pyrefly: ignore [missing-import]
 from tensorflow.keras.preprocessing import image
+# pyrefly: ignore [missing-import]
 import numpy as np
 
 img_path = '/Users/mbar/Documents/coding/kampus/cnnPrediksiDipa/dataset_real/train/gerabah segar/1.jpeg'

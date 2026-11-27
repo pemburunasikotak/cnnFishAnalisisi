@@ -1,9 +1,12 @@
 import os
 import time
+# pyrefly: ignore [missing-import]
 import numpy as np
+# pyrefly: ignore [missing-import]
 import matplotlib.pyplot as plt
 import tensorflow as tf
 from tensorflow.keras.models import load_model
+# pyrefly: ignore [missing-import]
 from tensorflow.keras.preprocessing.image import ImageDataGenerator
 
 BASE_DIR = 'dataset_real/validation'

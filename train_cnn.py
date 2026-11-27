@@ -1,11 +1,16 @@
 import tensorflow as tf
 from tensorflow.keras.models import Sequential, Model
-from tensorflow.keras.layers import Conv2D, MaxPooling2D, Flatten, Dense, Dropout, Input, GlobalAveragePooling2D
+from tensorflow.keras.layers import Conv2D, MaxPooling2D, Flatten, Dense, Dropout, Input, GlobalAveragePooling2D, BatchNormalization
+# pyrefly: ignore [missing-import]
 from tensorflow.keras.preprocessing.image import ImageDataGenerator
+# pyrefly: ignore [missing-import]
 from tensorflow.keras.applications import MobileNetV2
+# pyrefly: ignore [missing-import]
 from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
 from tensorflow.keras.callbacks import EarlyStopping, ReduceLROnPlateau
+# pyrefly: ignore [missing-import]
 import matplotlib.pyplot as plt
+# pyrefly: ignore [missing-import]
 import numpy as np
 from sklearn.metrics import confusion_matrix, classification_report
 import seaborn as sns
@@ -19,7 +24,7 @@ VALIDATION_DIR = os.path.join(BASE_DIR, 'validation')
 # Menggunakan 224x224 yang merupakan standar optimal untuk MobileNetV2
 IMG_WIDTH, IMG_HEIGHT = 224, 224
 BATCH_SIZE = 32
-EPOCHS = 30 # Dapat ditingkatkan karena menggunakan early stopping
+EPOCHS = 30 
 
 # 2. Data Augmentation & Preprocessing
 # MobileNetV2 memiliki rentang input dari -1 hingga 1, kita gunakan fungsi preprocess_input bawaannya.
@@ -82,7 +87,6 @@ if train_generator.samples == 0:
     print("\n[ERROR] Tidak ada gambar di folder train! Silakan masukkan gambar ke dataset_ikan/train/...")
     exit()
 
-# 3. Membangun Arsitektur CNN menggunakan Transfer Learning (MobileNetV2)
 print("\nMemuat arsitektur MobileNetV2...")
 base_model = MobileNetV2(
     weights='imagenet', 
@@ -90,19 +94,25 @@ base_model = MobileNetV2(
     input_shape=(IMG_WIDTH, IMG_HEIGHT, 3)
 )
 
-# Membekukan (Freeze) bobot pre-trained base model untuk iterasi pertama
 base_model.trainable = False
 
-# Menambahkan custom layer untuk klasifikasi
+# 10 Hidden Layers
 x = base_model.output
-x = GlobalAveragePooling2D()(x)
-x = Dense(256, activation='relu')(x)
-x = Dropout(0.5)(x)
-predictions = Dense(num_classes, activation='softmax')(x)
+x = GlobalAveragePooling2D(name='hidden_layer_1_gap')(x) #1 1280 neuron
+x = Dense(512, activation='relu', name='hidden_layer_2_dense512')(x) #2 512 neuron
+x = BatchNormalization(name='hidden_layer_3_bn1')(x) #3 512 neuron
+x = Dropout(0.4, name='hidden_layer_4_dropout1')(x) #4 512 neuron
+x = Dense(256, activation='relu', name='hidden_layer_5_dense256')(x) #5 256 neuron
+x = BatchNormalization(name='hidden_layer_6_bn2')(x) #6 256 neuron
+x = Dropout(0.3, name='hidden_layer_7_dropout2')(x) #7 256 neuron
+x = Dense(128, activation='relu', name='hidden_layer_8_dense128')(x) #8 128 neuron
+x = BatchNormalization(name='hidden_layer_9_bn3')(x) #9 128 neuron
+x = Dropout(0.2, name='hidden_layer_10_dropout3')(x) #10 128 neuron
+
+predictions = Dense(num_classes, activation='softmax', name='output_layer')(x) #output layer 6 neuron
 
 model = Model(inputs=base_model.input, outputs=predictions)
 
-# Kompilasi model
 model.compile(loss='categorical_crossentropy',
               optimizer=tf.keras.optimizers.Adam(learning_rate=1e-3),
               metrics=['accuracy'])
